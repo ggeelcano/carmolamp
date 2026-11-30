@@ -26,12 +26,15 @@
     try{var j=JSON.parse(ld.textContent);precio=parseFloat((j.offers||{}).price);}catch(x){}
     var caja=document.querySelector('.precio');if(!(precio>0)||!caja)return;
     var mitad=c.mitad.ids.indexOf(id)>=0,d=mitad?c.mitad.dto:c.dto,b=c.base&&c.base[id]>0&&c.base[id]<precio?c.base[id]:precio;
+    // 30-nov-2026: acabado el Black Friday el descuento general es 0 (solo siguen los muebles al 50 %) y el nombre es «Oferta»
+    if(!(d>0))return;
+    var nom=c.nombre||'Black Friday';
     var f=function(n){return n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});};
-    caja.innerHTML='<s><span class="sr">Antes </span>'+f(b)+'</s> <strong>'+f(Math.round(b*(100-d))/100)+'</strong> <span>IVA incluido · Black Friday −'+d+' %</span>';
+    caja.innerHTML='<s><span class="sr">Antes </span>'+f(b)+'</s> <strong>'+f(Math.round(b*(100-d))/100)+'</strong> <span>IVA incluido · '+nom+' −'+d+' %</span>';
     var ft=document.querySelector('.foto');
-    if(ft)ft.insertAdjacentHTML('beforeend','<span class="bf-sello" aria-hidden="true"><span class="bf-cinta">Black Friday</span><span class="bf-dto">−'+d+'%</span></span>');
+    if(ft)ft.insertAdjacentHTML('beforeend','<span class="bf-sello" aria-hidden="true"><span class="bf-cinta">'+nom+'</span><span class="bf-dto">−'+d+'%</span></span>');
     if(mitad){var pu=(c.mitad.portesId||{})[id]||c.mitad.portes;
-      [].forEach.call(document.querySelectorAll('.vent li'),function(li){if(/^Envío a domicilio/.test(li.textContent))li.textContent='Envío a domicilio (península): '+f(pu)+' por unidad, precio especial del Black Friday';});}
+      [].forEach.call(document.querySelectorAll('.vent li'),function(li){if(/^Envío a domicilio/.test(li.textContent))li.textContent='Envío a domicilio (península): '+f(pu)+' por unidad, precio especial de esta oferta';});}
   }).catch(function(){});
   // contador: esta página es la entrada (con de dónde llega); lo mismo que hace la tienda en su primera vista
   cuenta({t:'vista',p:'p/'+id,e:1,r:document.referrer});
