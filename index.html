@@ -1166,7 +1166,7 @@ const TIPOS={'decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'L
 const TECHO=['decorativa/lamparas','decorativa/colgantes','decorativa/apliques','plafones','ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const VENT_TECHO=['ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const ALIAS={colgantes:'c/decorativa/colgantes',plafones:'c/plafones',ventiladores:'c/ventilacion',sobremesa:'c/decorativa/sobremesas',pie:'c/decorativa/pies-salon',apliques:'c/decorativa/apliques',exterior:'c/exterior',tecnico:'c/tecnica',interior:'c/decorativa','estilo/nordico':'estilo/nature'};
-const MARCAS={F:'Fabrilamp',A:'AJP',L:'Alemar',G:'Gabar'};
+const MARCAS={F:'Fabrilamp',A:'AJP',L:'Alemar',G:'Gabar',V:'Versa Home'};
 const WA='34633216193', POR_PAGINA=48;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
@@ -1207,7 +1207,8 @@ const porAlta=(a,b)=>b.alta-a.alta||a.orden-b.orden;
 const novedades=()=>P.slice().sort(porAlta).slice(0,96);
 const cadena=r=>{const c=[];for(let n=NODO[r];n;n=n.padre)c.unshift(n);return c;};
 const buscaMapa=(p,M)=>{const c=cadena(p.ruta);for(let i=c.length;i>0;i--){const v=M[c[i-1].p];if(v)return v;}return '';};
-const tipoDe=p=>buscaMapa(p,TIPOS)||NODO[p.ruta].n;
+// Versa Home (1-dic-2026): conjuntos de mesa con sillas o taburetes; su 2.º sitio (otra) dice cuál
+const tipoDe=p=>p.marca==='V'&&p.otra?'Conjunto de mesa y '+NODO[p.otra].n.toLowerCase():buscaMapa(p,TIPOS)||NODO[p.ruta].n;
 const instalable=p=>TECHO.some(r=>enRuta(p,r));
 const ventTecho=p=>VENT_TECHO.some(r=>enRuta(p,r));
 const trozo=id=>String([...id].reduce((s,c)=>(s*31+c.charCodeAt(0))%9973,0)%50).padStart(2,'0');
@@ -1224,7 +1225,7 @@ function cardHTML(p){
   return `<article class="card">
     <div class="card-img"><img src="${p.img}"${srcXL(p.img,'(min-width:900px) 300px, 72vw')} width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">${p.bf?selloBF(p.bf)+(ventTecho(p)?`<span class="tag tag-abajo">${ico('i-tool')}Te lo instalamos</span>`:''):''}</div>
     <h3><a href="#/p/${p.id}">${esc(p.nombre)}</a></h3>
-    <p class="pr">${precioHTML(p)}</p>${!p.bf&&ventTecho(p)?`<span class="tag">${ico('i-tool')}Te lo instalamos</span>`:''}
+    <p class="pr">${precioHTML(p)}</p>${!p.bf&&ventTecho(p)?`<span class="tag">${ico('i-tool')}Te lo instalamos</span>`:''}${p.marca==='V'?`<span class="tag">${ico('i-check')}Envío gratis</span>`:''}
     <button class="add" type="button" data-add="${p.id}" aria-label="Añadir ${esc(p.nombre)} al carrito">${ico('i-cart')}Añadir al carrito</button>
   </article>`;
 }
