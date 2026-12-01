@@ -1191,9 +1191,10 @@ const byId=id=>PI[id];
 // «base»: en los productos cuyo precio subió en los 30 días anteriores se tacha el más bajo de esos días y el descuento va sobre él.
 // Se enciende y se apaga solo con las fechas del archivo; en el PC se puede ver antes con ?bf=1 (solo localhost).
 let BFC=null,BF=false;
-// 30-nov-2026 (Josu): artículos por encargo (stock 3). Cuando AJP diga el plazo, poner aquí el número (p. ej. «2 a 3 semanas»).
-// El mismo texto va en las fichas p/ (_tools/sync/compartir.js) y en las condiciones de venta.
-const ENCARGO_TXT='Por encargo: el fabricante lo hace al pedirlo y tarda más que el resto. Te llamamos para confirmarte la fecha y, si no te encaja, te devolvemos el dinero.';
+// 30-nov-2026: fabricación bajo pedido. Stock 3 = colección Mera de Alemar (Carlos: «fabricación bajo pedido, plazo de entrega 10 días»);
+// stock 4 = otra fabricación propia de Alemar sin stock, sin plazo confirmado. Mismos textos en las fichas p/ (_tools/sync/compartir.js).
+const ENCARGO={3:{etq:'Fabricación bajo pedido',plazo:'10 días (fabricación bajo pedido)',cesta:'fabricación bajo pedido, 10 días'},
+  4:{etq:'Fabricación bajo pedido',plazo:'Más largo que el resto (fabricación bajo pedido). Te llamamos para confirmarte la fecha y, si no te encaja, te devolvemos el dinero.',cesta:'fabricación bajo pedido, tarda más'}};
 const BF_PRUEBA=/[?&]bf=1\b/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const bfActivo=c=>!!c&&(BF_PRUEBA||Date.now()>=Date.parse(c.ini)&&Date.now()<Date.parse(c.fin));
 const selloBF=d=>`<span class="bf-sello${d>=50?' bf-50':''}" aria-hidden="true"><span class="bf-cinta">${(BFC&&BFC.nombre)||'Black Friday'}</span><span class="bf-dto">−${d}%</span></span>`;
@@ -1499,12 +1500,12 @@ function verFicha(p){
   $('#pFeat').innerHTML=`<li>${ico('i-tag')}Marca<b>${MARCAS[p.marca]||''}</b></li><li>${ico('i-bulb')}Tipo<b>${esc(tipoDe(p))}</b></li>`+(p.estilo?`<li>${ico('i-half')}Estilo<b>${ESTILOS[p.estilo]}</b></li>`:'');
   $('#pPr').innerHTML=(p.antes?`<s><span class="sr">Antes </span>${eur(p.antes)}</s>`:'')+`<strong>${p.antes?'<span class="sr">Ahora </span>':''}${eur(p.precio)}</strong><span class="iva">IVA incluido</span>`+(p.antes?`<span class="ahorro">−${eur(p.ah)}<span class="sr"> de descuento</span></span>`:'');
   // 30-nov-2026: stock 3 = por encargo (fabricación propia de Alemar sin stock en AJP): se vende, pero tarda más
-  $('#pOk').innerHTML=(p.stock===3?`<span class="ok l">Por encargo: tarda más</span>`:p.stock===2?`<span class="ok l">Stock limitado</span>`:`<span class="ok v">En stock</span>`)+(instalable(p)?`<span class="ok a">Instalación a domicilio</span>`:'');
+  $('#pOk').innerHTML=(ENCARGO[p.stock]?`<span class="ok l">${ENCARGO[p.stock].etq}</span>`:p.stock===2?`<span class="ok l">Stock limitado</span>`:`<span class="ok v">En stock</span>`)+(instalable(p)?`<span class="ok a">Instalación a domicilio</span>`:'');
   $('#pWa').href=waUrl(`Hola, me interesa el ${p.nombre} (${eur(p.precio)}) que he visto en la web. ¿Lo tenéis disponible?`);
   $('#pMeta').innerHTML=`<p><b>Categoría</b> <a href="#/c/${hoja.p}">${esc(hoja.n)}</a></p><p><b>Marca</b> ${MARCAS[p.marca]||''}</p>`;
   pintarCompartir(p);
   const base=[['Tipo de producto',tipoDe(p)],['Categoría',c.map(x=>x.t).join(' › ')],['Marca',MARCAS[p.marca]||'']].concat(p.estilo?[['Estilo',ESTILOS[p.estilo]]]:[]);
-  const pie=(p.stock===3?[['Plazo de entrega',ENCARGO_TXT]]:[]).concat([['Recogida','Gratis en la tienda de Navalmoral']]).concat(instalable(p)?[['Instalación','A domicilio, pregúntanos el precio']]:[])
+  const pie=(ENCARGO[p.stock]?[['Plazo de entrega',ENCARGO[p.stock].plazo]]:[]).concat([['Recogida','Gratis en la tienda de Navalmoral']]).concat(instalable(p)?[['Instalación','A domicilio, pregúntanos el precio']]:[])
     .concat(portesU(p)?[['Envío a domicilio',eurC(portesU(p))+' por unidad (península), precio especial de esta oferta']]
       :portesG(p)?[['Envío a domicilio',eurC(portesG(p))+' por pedido (península), aunque compres varios']]:[]);
   const spec=extra=>base.concat(extra).concat(pie).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
@@ -1651,7 +1652,7 @@ function pintarPedido(){
   const ent=entrega(),{L,sub,env,tot}=cuentas(ent),dir=$('#pedDir');
   $('#pedVacio').hidden=!!L.length;F.hidden=!L.length;
   dir.hidden=dir.disabled=ent!=='envio';
-  $('#pedL').innerHTML=L.map(({p,n})=>`<li><span>${esc(p.nombre)}<small>${n} × ${eur(p.precio)}${p.stock===3?' · por encargo, tarda más':''}</small></span><b>${eurC(cent(p.precio)*n)}</b></li>`).join('');
+  $('#pedL').innerHTML=L.map(({p,n})=>`<li><span>${esc(p.nombre)}<small>${n} × ${eur(p.precio)}${ENCARGO[p.stock]?' · '+ENCARGO[p.stock].cesta:''}</small></span><b>${eurC(cent(p.precio)*n)}</b></li>`).join('');
   $('#pedTot').innerHTML=totHTML(sub,env,tot,ent);
   $('#pedPlazo').textContent=ent==='envio'?'Plazo orientativo: envío en 2 a 5 días laborables.':'Recogida en tienda: te avisamos cuando tu pedido esté listo.';
   if(!enviando)$('#pedPagarT').textContent=txtPagar(tot);
