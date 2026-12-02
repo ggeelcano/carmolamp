@@ -603,6 +603,10 @@ body.en-ficha .wa-flot{bottom:88px}
 .ped-txt a,.ped-ok a,.ped-rgpd a{font-weight:600}
 .ped-ok{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:15px;line-height:1.4}
 .ped-ok+.f-err{margin:6px 0 0 34px}
+.ped-fac{margin:0 0 4px}
+.ped-fac b{display:block;font-size:16px}
+.ped-fac small{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+#pedFac{margin-top:-4px}
 .ped-rgpd{font-size:13px;color:var(--mut);line-height:1.45;margin-top:14px}
 .ped-msg{font-size:15px;font-weight:600;color:var(--rojo);line-height:1.4;margin-top:16px}
 .ped-msg:empty{display:none}
@@ -961,6 +965,13 @@ body.en-ficha .wa-flot{bottom:88px}
             <div class="campo"><label for="fPob">Población</label><input id="fPob" name="poblacion" autocomplete="address-level2" required maxlength="80" aria-describedby="e-poblacion"><p class="f-err" id="e-poblacion" hidden></p></div>
           </div>
           <div class="campo"><label for="fProv">Provincia</label><input id="fProv" name="provincia" autocomplete="address-level1" required maxlength="60" aria-describedby="e-provincia"><p class="f-err" id="e-provincia" hidden></p></div>
+        </fieldset>
+        <div class="ped-ok ped-fac"><input type="checkbox" id="fFactura" name="factura" aria-controls="pedFac" aria-expanded="false"><label for="fFactura"><b>Necesito factura</b><small>A tu nombre o al de tu empresa. Te la mandamos por correo.</small></label></div>
+        <fieldset id="pedFac" hidden disabled>
+          <legend class="sr">Datos para la factura</legend>
+          <div class="campo"><label for="fFNombre">Nombre o razón social</label><input id="fFNombre" name="fnombre" autocomplete="organization" required maxlength="120" aria-describedby="e-fnombre"><p class="f-err" id="e-fnombre" hidden></p></div>
+          <div class="campo"><label for="fNif">NIF o CIF</label><input id="fNif" name="nif" required maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="e-nif"><p class="f-err" id="e-nif" hidden></p></div>
+          <div class="campo"><label for="fFDir">Dirección fiscal</label><input id="fFDir" name="fdireccion" required maxlength="200" aria-describedby="h-fdir e-fdireccion"><p class="f-hint" id="h-fdir">Calle, número, código postal y población.</p><p class="f-err" id="e-fdireccion" hidden></p></div>
         </fieldset>
         <div class="campo"><label for="fNotas">Notas para el pedido <span>(opcional)</span></label><textarea id="fNotas" name="notas" rows="3" maxlength="500" aria-describedby="h-notas"></textarea><p class="f-hint" id="h-notas">Por ejemplo, si quieres que te lo instalemos o un horario para la entrega.</p></div>
         <div class="hp" aria-hidden="true"><label for="fWeb">Web</label><input id="fWeb" name="web" type="text" tabindex="-1" autocomplete="off"></div>
@@ -1653,6 +1664,7 @@ function pintarPedido(){
   const ent=entrega(),{L,sub,env,tot}=cuentas(ent),dir=$('#pedDir');
   $('#pedVacio').hidden=!!L.length;F.hidden=!L.length;
   dir.hidden=dir.disabled=ent!=='envio';
+  {const s=$('#fFactura').checked,f=$('#pedFac');f.hidden=f.disabled=!s;$('#fFactura').setAttribute('aria-expanded',s);}
   $('#pedL').innerHTML=L.map(({p,n})=>`<li><span>${esc(p.nombre)}<small>${n} × ${eur(p.precio)}${ENCARGO[p.stock]?' · '+ENCARGO[p.stock].cesta:''}</small></span><b>${eurC(cent(p.precio)*n)}</b></li>`).join('');
   $('#pedTot').innerHTML=totHTML(sub,env,tot,ent);
   $('#pedPlazo').textContent=ent==='envio'?'Plazo orientativo: envío en 2 a 5 días laborables.':'Recogida en tienda: te avisamos cuando tu pedido esté listo.';
@@ -1666,6 +1678,9 @@ const MSG={
   cp:['Escribe el código postal.','El código postal tiene 5 cifras.'],
   poblacion:['Escribe la población.'],
   provincia:['Escribe la provincia.'],
+  fnombre:['Escribe el nombre o la razón social para la factura.'],
+  nif:['Escribe el NIF o CIF para la factura.','Revisa el NIF o CIF: parece que no está bien escrito.'],
+  fdireccion:['Escribe la dirección fiscal: calle, número, código postal y población.'],
   acepto:['Para hacer el pedido tienes que aceptar las condiciones de venta y la política de privacidad.']
 };
 const islas=v=>v.length>=2&&ISLAS.includes(v.slice(0,2));
@@ -1682,7 +1697,17 @@ function mensaje(i){
   if(i.name==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return m[1];
   if(i.name==='telefono'&&(d.length<9||d.length>15||/[^\d\s+().-]/.test(v)))return m[1];
   if(i.name==='cp'&&!(+v.slice(0,2)>=1&&+v.slice(0,2)<=52))return 'Ese código postal no existe. Revísalo.';
+  if(i.name==='fnombre'&&v.length<2)return m[0];
+  if(i.name==='nif'&&!nifOk(v))return m[1];
+  if(i.name==='fdireccion'&&v.length<5)return m[0];
   return '';
+}
+// la misma regla que el servidor de pagos: DNI y NIE con su letra; CIF y NIF K/L/M por la forma
+function nifOk(v){
+  let n=v.toUpperCase().replace(/[\s.-]/g,'');
+  if(/^[XYZ]\d{7}[A-Z]$/.test(n))n='XYZ'.indexOf(n[0])+n.slice(1);
+  if(/^\d{8}[A-Z]$/.test(n))return 'TRWAGMYFPDXBNJZSQVHLCKE'[+n.slice(0,8)%23]===n[8];
+  return /^[KLM]\d{7}[A-Z]$/.test(n)||/^[ABCDEFGHJNPQRSUVW]\d{7}[0-9A-J]$/.test(n);
 }
 function marcar(i,m){
   i.setCustomValidity(m);
@@ -1708,7 +1733,7 @@ function errorServidor(j,status){
   if(campo){marcar(i,m);i.focus();}
   aviso(m,!campo);
 }
-F.addEventListener('change',e=>{const i=e.target;if(i.name==='entrega'||i.name==='metodo')pintarPedido();else if(i.id==='fAcepto'&&i.hasAttribute('aria-invalid'))marcar(i,mensaje(i));});
+F.addEventListener('change',e=>{const i=e.target;if(i.name==='entrega'||i.name==='metodo'||i.id==='fFactura')pintarPedido();else if(i.id==='fAcepto'&&i.hasAttribute('aria-invalid'))marcar(i,mensaje(i));});
 F.addEventListener('focusout',e=>{const i=e.target;if(i.matches('.campo input')&&(i.value.trim()||i.hasAttribute('aria-invalid')))marcar(i,mensaje(i));});
 F.addEventListener('input',e=>{
   const i=e.target;
@@ -1727,7 +1752,7 @@ F.addEventListener('submit',async e=>{
   if(malos.length){aviso(malos.length>1?`Revisa los ${malos.length} campos marcados.`:'Revisa el campo marcado.');malos[0].focus();return;}
   const ent=entrega(),{L,tot}=cuentas(ent),v=k=>F.elements[k].value.trim(),casa=ent==='envio';
   if(!L.length)return pintarPedido();
-  const cuerpo={items:L.map(({p,n})=>({id:p.id,cantidad:n})),cliente:{nombre:v('nombre'),email:v('email'),telefono:v('telefono'),direccion:casa?v('direccion'):'',cp:casa?v('cp'):'',poblacion:casa?v('poblacion'):'',provincia:casa?v('provincia'):''},entrega:ent,metodo:metodo(),notas:v('notas'),acepto:true,web:F.elements.web.value};
+  const cuerpo={items:L.map(({p,n})=>({id:p.id,cantidad:n})),cliente:{nombre:v('nombre'),email:v('email'),telefono:v('telefono'),direccion:casa?v('direccion'):'',cp:casa?v('cp'):'',poblacion:casa?v('poblacion'):'',provincia:casa?v('provincia'):''},entrega:ent,metodo:metodo(),notas:v('notas'),factura:$('#fFactura').checked?{nombre:v('fnombre'),nif:v('nif'),direccion:v('fdireccion')}:null,acepto:true,web:F.elements.web.value};
   const huella=JSON.stringify(cuerpo);
   ocupado(true);cuenta({t:'pagar',p:ent+'-'+metodo()});
   // el pedido de antes con el total ya revisado: se paga ese en vez de crear otro
