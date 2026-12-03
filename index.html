@@ -1190,7 +1190,7 @@ const USO={
   exterior:'Para fachadas, porches y jardines.',
   tecnica:'Luz técnica para cocinas, oficinas y locales.'
 };
-const TIPOS={'decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj'};
+const TIPOS={'muebles/estanterias':'Estantería','decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj'};
 const TECHO=['decorativa/lamparas','decorativa/colgantes','decorativa/apliques','plafones','ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const VENT_TECHO=['ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const ALIAS={colgantes:'c/decorativa/colgantes',plafones:'c/plafones',ventiladores:'c/ventilacion',sobremesa:'c/decorativa/sobremesas',pie:'c/decorativa/pies-salon',apliques:'c/decorativa/apliques',exterior:'c/exterior',tecnico:'c/tecnica',interior:'c/decorativa','estilo/nordico':'estilo/nature'};
@@ -1256,7 +1256,7 @@ function cardHTML(p){
   return `<article class="card">
     <div class="card-img"><img src="${p.img}"${srcXL(p.img,'(min-width:900px) 300px, 72vw')} width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">${p.bf?selloBF(p.bf)+(ventTecho(p)?`<span class="tag tag-abajo">${ico('i-tool')}Te lo instalamos</span>`:''):''}</div>
     <h3><a href="#/p/${p.id}">${esc(p.nombre)}</a></h3>
-    <p class="pr">${precioHTML(p)}</p>${!p.bf&&ventTecho(p)?`<span class="tag">${ico('i-tool')}Te lo instalamos</span>`:''}${p.marca==='V'?`<span class="tag">${ico('i-check')}Envío gratis</span>`:''}
+    <p class="pr">${precioHTML(p)}</p>${!p.bf&&ventTecho(p)?`<span class="tag">${ico('i-tool')}Te lo instalamos</span>`:''}${p.marca==='V'&&!portesU(p)?`<span class="tag">${ico('i-check')}Envío gratis</span>`:''}
     <button class="add" type="button" data-add="${p.id}" aria-label="Añadir ${esc(p.nombre)} al carrito">${ico('i-cart')}Añadir al carrito</button>
   </article>`;
 }
