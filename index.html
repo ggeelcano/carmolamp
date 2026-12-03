@@ -1143,7 +1143,6 @@ const TREE=[
   N('relojes','Relojes'),
   N('muebles','Muebles','Muebles',[
     N('deco-vive','Deco + Vive (interior)','Muebles de interior y decoración',hojas(['Alfombras','Aparadores','Bancos','Banquetas','Cabezales','Cojines','Cómodas','Consolas','Escritorios','Espejos','Estantes y vitrinas','Lámparas','Mecedoras','Mesas','Mesas auxiliares','Mesas de centro','Mesitas de noche','Muebles de TV','Pufs','Relojes','Sillas','Sillones','Sillones relax','Sinfonieres','Taburetes'])),
-    N('estanterias','Estanterías','Estanterías'),
     N('out','Out (exterior)','Muebles de exterior',hojas(['Sims','Delta','Cube','White','Tape','Corner','Star','Wick','Cires','Legno','Kurve','Atesso','Tonda','Strixe','Soffice','Croci','Piazza','Bianco','Relax','Sabbia','Dualis'],'Colección')),
     N('outlet','Outlet','Outlet de muebles y decoración')
   ])
@@ -1167,7 +1166,7 @@ const DESC={
   muebles:'Muebles de interior, muebles auxiliares y colecciones de exterior de Gabar.',
   'muebles/deco-vive':'Aparadores, mesas, sillas, cómodas, espejos, alfombras y el resto de muebles de interior y decoración.',
   'muebles/out':'Colecciones de muebles para terraza y jardín.',
-  'muebles/estanterias':'Estanterías, librerías y estantes de pie para el salón, el despacho o el dormitorio. Portes: 18 € por estantería.',
+  'muebles/deco-vive/estantes-y-vitrinas':'Estanterías, librerías, estantes y vitrinas para el salón, el despacho o el dormitorio. Las estanterías se envían por 18 € cada una.',
   ofertas:'Modelos rebajados mientras queden unidades.',
   todo:'Todo nuestro catálogo online. Si buscas un modelo que no ves, escríbenos por WhatsApp y lo pedimos al proveedor.'
 };
@@ -1190,10 +1189,10 @@ const USO={
   exterior:'Para fachadas, porches y jardines.',
   tecnica:'Luz técnica para cocinas, oficinas y locales.'
 };
-const TIPOS={'muebles/estanterias':'Estantería','decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj'};
+const TIPOS={'decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj'};
 const TECHO=['decorativa/lamparas','decorativa/colgantes','decorativa/apliques','plafones','ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const VENT_TECHO=['ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
-const ALIAS={colgantes:'c/decorativa/colgantes',plafones:'c/plafones',ventiladores:'c/ventilacion',sobremesa:'c/decorativa/sobremesas',pie:'c/decorativa/pies-salon',apliques:'c/decorativa/apliques',exterior:'c/exterior',tecnico:'c/tecnica',interior:'c/decorativa','estilo/nordico':'estilo/nature'};
+const ALIAS={'c/muebles/estanterias':'c/muebles/deco-vive/estantes-y-vitrinas',colgantes:'c/decorativa/colgantes',plafones:'c/plafones',ventiladores:'c/ventilacion',sobremesa:'c/decorativa/sobremesas',pie:'c/decorativa/pies-salon',apliques:'c/decorativa/apliques',exterior:'c/exterior',tecnico:'c/tecnica',interior:'c/decorativa','estilo/nordico':'estilo/nature'};
 const MARCAS={F:'Fabrilamp',A:'AJP',L:'Alemar',G:'Gabar',V:'Versa Home'};
 const WA='34633216193', POR_PAGINA=48;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1228,9 +1227,8 @@ const ENCARGO={3:{etq:'Fabricación bajo pedido',plazo:'10 días (fabricación b
 const BF_PRUEBA=/[?&]bf=1\b/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const bfActivo=c=>!!c&&(BF_PRUEBA||Date.now()>=Date.parse(c.ini)&&Date.now()<Date.parse(c.fin));
 const selloBF=d=>`<span class="bf-sello${d>=50?' bf-50':''}" aria-hidden="true"><span class="bf-cinta">${(BFC&&BFC.nombre)||'Black Friday'}</span><span class="bf-dto">−${d}%</span></span>`;
-// portes por unidad (en céntimos): los muebles al 50 % y, desde el 3-dic-2026, las estanterías (18 €, Carlos); 0 si no
-const RUTA_EST='muebles/estanterias',PORTES_EST=1800;
-const portesU=p=>p.bf>=50&&BFC?Math.round(100*((BFC.mitad.portesId||{})[p.id]??BFC.mitad.portes)):p.ruta===RUTA_EST?PORTES_EST:0;
+// portes por unidad (en céntimos): los muebles al 50 % y las estanterías (campo «portes» del catálogo: 18 €, Carlos 3-dic-2026); 0 si no
+const portesU=p=>p.bf>=50&&BFC?Math.round(100*((BFC.mitad.portesId||{})[p.id]??BFC.mitad.portes)):p.portes>0?Math.round(p.portes*100):0;
 // «otra»: un segundo sitio en el menú (las lámparas de Gabar viven en Muebles y salen también en Iluminación); portes y miga, por «ruta»
 const enRuta=(p,r)=>p.ruta===r||p.ruta.startsWith(r+'/')||!!p.otra&&(p.otra===r||p.otra.startsWith(r+'/'));
 const deRuta=r=>P.filter(p=>enRuta(p,r));
@@ -1271,7 +1269,7 @@ const MENU=[
   {t:'Calefacción',id:'ddCa',cols:[[['calefaccion',2]]]},
   {t:'Pequeño electrodoméstico',id:'ddEl',cols:[[['electrodomestico',2]]]},
   {t:'Relojes',href:'#/c/relojes'},
-  {t:'Muebles',id:'ddMu',cols:[[['muebles/deco-vive',3]],['muebles/estanterias',['muebles/out',3]]]},
+  {t:'Muebles',id:'ddMu',cols:[[['muebles/deco-vive',3]],[['muebles/out',3]]]},
   {t:'Muebles al 50 %',href:'#/muebles-al-50'},
   {t:'Ofertas',href:'#/ofertas'},
   {t:'Contacto',href:'#contacto'}
@@ -1280,7 +1278,7 @@ $('#navD').innerHTML=MENU.map(m=>m.href?`<li${m.href==='#/ofertas'?' data-of':m.
 const detM=r=>{const n=NODO[r];if(!n.h.length)return `<li><a href="#/c/${r}">${esc(n.t)}</a></li>`;return `<li><details><summary>${esc(n.t)}</summary><ul><li><a href="#/c/${r}">Ver todo</a></li>${n.h.map(h=>`<li><a href="#/c/${h.p}">${esc(h.t)}</a></li>`).join('')}</ul></details></li>`;};
 $('#menuL').innerHTML=`<h3>Iluminación</h3><ul>${['decorativa','plafones','flexos','tecnica','exterior'].map(detM).join('')}</ul>
   <h3>Ventilación y hogar</h3><ul>${['ventilacion','calefaccion','electrodomestico','relojes'].map(detM).join('')}</ul>
-  <h3>Muebles</h3><ul>${['muebles/deco-vive','muebles/estanterias','muebles/out'].map(detM).join('')}</ul>
+  <h3>Muebles</h3><ul>${['muebles/deco-vive','muebles/out'].map(detM).join('')}</ul>
   <h3>Más</h3><ul><li data-bf hidden class="m-bf"><a href="#/muebles-al-50">Muebles al 50 %</a></li><li data-of><a href="#/ofertas">Ofertas</a></li><li><a href="#/todo">Todo el catálogo</a></li></ul>
   <h3>Estilos</h3><ul>${Object.keys(ESTILOS).map(k=>`<li><a href="#/estilo/${k}">${ESTILOS[k]}</a></li>`).join('')}</ul>
   <h3>Carmolamp</h3><ul><li><a href="#tienda">La tienda y el horario</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="tel:+34633216193">Llamar al 633 21 61 93</a></li><li><a href="https://wa.me/34633216193" rel="noopener">WhatsApp</a></li></ul>`;
@@ -1955,7 +1953,7 @@ function ajustarPrecio(p,precio){
     BFC=await bfP;BF=bfActivo(BFC);
     NOV=Array.isArray(c.nov)?c.nov:[];
     // Fabrilamp: su «medium» mide 104 px y se ve borrosa en las tarjetas; la «large» (462-599 px) se ve nítida
-    P=c.p.map((a,i)=>({id:a[0],nombre:a[1],ruta:a[2],precio:a[3],antes:a[4],stock:a[5],img:IMG(String(a[6]).startsWith('F:')?grande(a[6]):a[6]),estilo:a[7],marca:a[8],alta:a[9],otra:NODO[a[10]]?a[10]:'',ref:a[11]?String(a[11]):'',peso:+a[12]||0,orden:i}));
+    P=c.p.map((a,i)=>({id:a[0],nombre:a[1],ruta:a[2],precio:a[3],antes:a[4],stock:a[5],img:IMG(String(a[6]).startsWith('F:')?grande(a[6]):a[6]),estilo:a[7],marca:a[8],alta:a[9],otra:NODO[a[10]]?a[10]:'',ref:a[11]?String(a[11]):'',peso:+a[12]||0,portes:+a[13]||0,orden:i}));
     for(const p of P){while(p.ruta&&!NODO[p.ruta])p.ruta=p.ruta.split('/').slice(0,-1).join('/');ajustarPrecio(p);}
     // Black Friday: se tacha el precio de ahora (o el más bajo de los 30 días anteriores, «base») y se rebaja el 10 % o el 50 %
     if(BF){const mitad=new Set(BFC.mitad.ids),B=BFC.base||{};
