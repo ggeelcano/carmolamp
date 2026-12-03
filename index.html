@@ -628,6 +628,20 @@ body.en-ficha .wa-flot{bottom:88px}
 .res .resumen{margin-top:24px}
 .res .btns{margin-top:24px}
 .res .btns>*{flex:1 1 220px}
+.segp{list-style:none;margin:18px 0 0;padding:0}
+.segp li{position:relative;padding:0 0 20px 36px;color:var(--mut)}
+.segp li:last-child{padding-bottom:2px}
+.segp li::before{content:'';position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;box-sizing:border-box}
+.segp li:not(:last-child)::after{content:'';position:absolute;left:10px;top:24px;bottom:2px;width:2px;background:var(--line)}
+.segp li.si,.segp li.act{color:var(--txt)}
+.segp li.si::before,.segp li.act::before{border-color:#000;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.segp li.si::after{background:#000}
+.segp li.act::before{box-shadow:0 0 0 4px #e6e6e6}
+.segp b{display:block;font-size:17px;font-weight:600;line-height:22px}
+.segp li.act b{color:#000}
+.segp small{display:block;font-size:14px;color:var(--mut);margin-top:1px}
+.segp p{font-size:15px;line-height:1.45;margin-top:6px;overflow-wrap:anywhere;color:var(--txt)}
+.segp a{color:#000;font-weight:600}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -646,6 +660,7 @@ body.en-ficha .wa-flot{bottom:88px}
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 16.5V6.5a1 1 0 0 0-1-1H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h1M9 16.5h6M19 16.5h1.5a1 1 0 0 0 1-1v-3.2l-3-3.8H14"/><circle cx="7" cy="16.8" r="2"/><circle cx="17" cy="16.8" r="2"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 10.5V20h15v-9.5"/><path d="M3 9.6L4.6 4.5h14.8L21 9.6a2.6 2.6 0 0 1-4.5 1.6 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 9.6z"/><path d="M10 20v-5h4v5"/></symbol>
@@ -1183,6 +1198,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const miles=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// nota de la tienda con los enlaces pulsables (el de la agencia, por ejemplo); todo lo demás, escapado
+const enlazar=t=>String(t).split(/(https?:\/\/[^\s<>"']+)/).map((s,i)=>{if(i%2===0)return esc(s);const f=(s.match(/[.,;:!?)\]]+$/)||[''])[0],u=s.slice(0,s.length-f.length);return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>${esc(f)}`;}).join('');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const suave=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const ico=id=>`<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -1406,7 +1423,8 @@ function cuentaVista(){
   // la carga de la página es la visita (con de dónde llega); la vuelta del banco no es una visita nueva, ni quien llega desde
   // una ficha suelta (p/<id>.html): esa ya contó la visita (assets/ficha.js)
   const deFicha=/^https?:\/\/(www\.)?carmolamp\.com\/p\//.test(document.referrer);
-  cuenta(Object.assign({t:'vista',p:vuelta?'vuelta-del-banco':clavePagina(h)},primeraVista&&!vuelta&&!deFicha?{e:1,r:document.referrer}:{}));
+  const seguimiento=vuelta&&new URLSearchParams(location.search).get('r')==='seguimiento';
+  cuenta(Object.assign({t:'vista',p:seguimiento?'seguimiento':vuelta?'vuelta-del-banco':clavePagina(h)},primeraVista&&!vuelta&&!deFicha?{e:1,r:document.referrer}:{}));
   primeraVista=false;
   if(h.startsWith('#/buscar/')){let q=h.slice(9);try{q=decodeURIComponent(q);}catch(e){}cuenta({t:'buscar',q});}
 }
@@ -1790,8 +1808,9 @@ async function verResultado(q,foco){
     const u=new URLSearchParams();for(const k of ['pedido','t','r'])if(q.get(k))u.set(k,q.get(k));
     history.replaceState(null,'','?'+u);
   }
-  // con r=ok el banco ha aceptado el pago: se espera su aviso unos 20 s (un fallo anterior del mismo pedido no cuenta)
-  const fin=Date.now()+(r==='ko'?0:20000);
+  // con r=ok el banco ha aceptado el pago: se espera su aviso unos 20 s (un fallo anterior del mismo pedido no cuenta);
+  // con r=seguimiento (enlace de los correos) no se espera nada
+  const fin=Date.now()+(r==='ko'||r==='seguimiento'?0:20000);
   let s;
   for(;;){
     s=await api('/api/pedido/estado?n='+encodeURIComponent(n)+'&t='+encodeURIComponent(t));
@@ -1802,7 +1821,7 @@ async function verResultado(q,foco){
     if(id!==resId)return;
   }
   const j=s.j,e=s.ok?j.estado:null;
-  if(e==='pagado'){vaciarPagado(n);pintarRes('pagado',{n,j},foco);}
+  if(e==='pagado'){vaciarPagado(n);pintarRes(r==='seguimiento'&&j.seguimiento&&Array.isArray(j.seguimiento.pasos)?'seguimiento':'pagado',{n,j},foco);}
   else if(!s.ok)pintarRes(s.status===404?'noexiste':'error',{n},foco);
   else if(e==='pendiente_pago'||e==='pago_fallido')pintarRes(r!=='ok'&&(e==='pago_fallido'||r==='ko')?'fallido':'espera',{n,j},foco);
   else pintarRes('otro',{n,j},foco);
@@ -1825,9 +1844,22 @@ function pintarRes(tipo,{n,j},foco){
   const num=n?`<p>Número de pedido: <b>${esc(n)}</b></p>`:'';
   const res=j&&Array.isArray(j.lineas)&&j.lineas.length?resumenRes(j):'';
   const dudas=wa(`Hola, tengo una duda con el pedido ${n} de la web.`,'WhatsApp');
-  const R={
+  // seguimiento (enlace de los correos al cliente, 2-dic-2026): en qué paso está el pedido, con la fecha y la nota de la tienda
+  const seg=()=>{
+    const s=j.seguimiento,k=s.estado;
+    const T={
+      recibido:['si','i-check','Hemos recibido tu pedido','Ya está en marcha. En esta página verás cada paso según avance.'],
+      preparacion:['','i-clock','Estamos preparando tu pedido',j.entrega==='tienda'?'Te avisaremos en cuanto esté listo para recoger.':'Te avisaremos en cuanto salga.'],
+      enviado:['','i-truck','Tu pedido está en camino','El plazo orientativo de entrega es de 2 a 5 días laborables.'],
+      listo:['si','i-store','Tu pedido está listo para recoger','Puedes pasar a recogerlo por la tienda, en la carretera Madrid-Lisboa, km 180,7, en Navalmoral de la Mata.'],
+      entregado:['si','i-check','Tu pedido está entregado','Gracias por comprar en Carmolamp. Si algo no ha llegado bien, escríbenos por WhatsApp y lo solucionamos.']
+    }[k]||['si','i-check','Tu pedido',''];
+    const pasos=s.pasos.map(x=>`<li${x.hecho?` class="${x.estado===k?'act':'si'}"`:''}${x.estado===k?' aria-current="step"':''}><b>${esc(x.nombre)}</b>${x.fecha?`<small>${esc(x.fecha)}</small>`:''}${x.nota?`<p>${enlazar(x.nota)}</p>`:''}</li>`).join('');
+    return [ic(T[0],T[1]),T[2],num+(T[3]?`<p>${T[3]}</p>`:'')+`<section class="resumen segb" aria-labelledby="h-seg"><div class="res-h"><h2 id="h-seg">Estado del pedido</h2></div><ol class="segp">${pasos}</ol></section>`+res+`<div class="btns"><a class="btn-k" href="#/">Ir a la tienda</a>${dudas}</div>`];
+  };
+  const R=tipo==='seguimiento'?seg():{
     cargando:['','Comprobando el pago...','<p>Un momento, estamos esperando la confirmación del banco.</p>'],
-    pagado:[ic('si','i-check'),'Pedido recibido',num+`<p>Te hemos enviado un correo${j&&j.email?` a <b>${esc(j.email)}</b>`:''} con el pedido.</p><p>${j&&j.entrega==='tienda'?'Te avisamos cuando esté listo para recoger en la tienda.':'Te lo enviamos en 2 a 5 días laborables.'}</p>`+res+`<div class="btns"><a class="btn-k" href="#/">Seguir comprando</a>${dudas}</div>`],
+    pagado:[ic('si','i-check'),'Pedido recibido',num+`<p>Te hemos enviado un correo${j&&j.email?` a <b>${esc(j.email)}</b>`:''} con el pedido y un enlace para ver cómo va.</p><p>${j&&j.entrega==='tienda'?'Te avisamos cuando esté listo para recoger en la tienda.':'Te lo enviamos en 2 a 5 días laborables.'}</p>`+res+`<div class="btns"><a class="btn-k" href="#/">Seguir comprando</a>${dudas}</div>`],
     fallido:[ic('no','i-x'),'El pago no se ha completado','<p>No se ha hecho ningún cargo. Puedes intentarlo de nuevo con tarjeta o con Bizum.</p>'+num+res+`<p class="ped-msg" id="resMsg" role="alert"></p><div class="btns"><button type="button" class="btn-k" data-res="pagar" data-metodo="tarjeta">Pagar con tarjeta</button><button type="button" class="btn-k" data-res="pagar" data-metodo="bizum">Pagar con Bizum</button>${wa(`Hola, no he podido pagar el pedido ${n} en la web.`,'Ayuda por WhatsApp')}</div>`],
     espera:[ic('','i-clock'),'Estamos esperando la confirmación del banco',num+'<p>Si has completado el pago, te llegará un correo en cuanto el banco nos lo confirme. Mientras tanto, no vuelvas a pagar.</p>'+res+`<div class="btns"><button type="button" class="btn-k" data-res="otra">Comprobar otra vez</button>${dudas}</div>`],
     error:['','No hemos podido comprobar tu pedido',num+'<p>Revisa tu conexión a internet y vuelve a probar.</p>'+`<div class="btns"><button type="button" class="btn-k" data-res="otra">Comprobar otra vez</button>${dudas}</div>`],
