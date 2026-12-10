@@ -1142,9 +1142,8 @@ const TREE=[
   N('electrodomestico','Pequeño electrodoméstico','Pequeño electrodoméstico',hojas(['Tostador','Hervidor de agua','Cafetera','Exprimidor','Batidora de vaso','Batidora de mano','Sandwichera','Grill y plancha','Freidora sin aceite / Mini horno','Báscula de cocina','Hornillos','Amasadora','Báscula de baño','Secador','Cortapelo']).concat(N('quita-pelusas','Quitapelusas','Quitapelusas eléctricos'))),
   N('relojes','Relojes'),
   N('muebles','Muebles','Muebles',[
-    N('deco-vive','Deco + Vive (interior)','Muebles de interior y decoración',hojas(['Alfombras','Aparadores','Bancos','Banquetas','Cabezales','Cojines','Cómodas','Consolas','Escritorios','Espejos','Estantes y vitrinas','Lámparas','Mecedoras','Mesas','Mesas auxiliares','Mesas de centro','Mesitas de noche','Muebles de TV','Pufs','Relojes','Sillas','Sillones','Sillones relax','Sinfonieres','Taburetes'])),
-    N('out','Out (exterior)','Muebles de exterior',hojas(['Sims','Delta','Cube','White','Tape','Corner','Star','Wick','Cires','Legno','Kurve','Atesso','Tonda','Strixe','Soffice','Croci','Piazza','Bianco','Relax','Sabbia','Dualis'],'Colección')),
-    N('outlet','Outlet','Outlet de muebles y decoración')
+    N('deco-vive','Muebles interior','Muebles de interior y decoración',hojas(['Alfombras','Aparadores','Bancos','Banquetas','Cabezales','Cojines','Cómodas','Consolas','Escritorios','Espejos','Estantes y vitrinas','Lámparas','Mecedoras','Mesas','Mesas auxiliares','Mesas de centro','Mesitas de noche','Muebles de TV','Pufs','Sillas','Sillones','Sillones relax','Sinfonieres','Taburetes','Zapateros'])),
+    N('out','Muebles exterior','Muebles de exterior',hojas(['Sims','Delta','Cube','White','Tape','Corner','Star','Wick','Cires','Legno','Kurve','Atesso','Tonda','Strixe','Soffice','Croci','Piazza','Bianco','Relax','Sabbia','Dualis'],'Colección'))
   ])
 ];
 const NODO={};
@@ -1167,6 +1166,7 @@ const DESC={
   'muebles/deco-vive':'Aparadores, mesas, sillas, cómodas, espejos, alfombras y el resto de muebles de interior y decoración.',
   'muebles/out':'Colecciones de muebles para terraza y jardín.',
   'muebles/deco-vive/estantes-y-vitrinas':'Estanterías, librerías, estantes y vitrinas para el salón, el despacho o el dormitorio. Las estanterías se envían por 18 € cada una.',
+  'muebles/deco-vive/zapateros':'Zapateros para el recibidor, el pasillo o el dormitorio. Se envían por 12 € cada uno.',
   ofertas:'Modelos rebajados mientras queden unidades.',
   todo:'Todo nuestro catálogo online. Si buscas un modelo que no ves, escríbenos por WhatsApp y lo pedimos al proveedor.'
 };
@@ -1189,10 +1189,10 @@ const USO={
   exterior:'Para fachadas, porches y jardines.',
   tecnica:'Luz técnica para cocinas, oficinas y locales.'
 };
-const TIPOS={'decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj'};
+const TIPOS={'decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj','muebles/deco-vive/zapateros':'Zapatero'};
 const TECHO=['decorativa/lamparas','decorativa/colgantes','decorativa/apliques','plafones','ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const VENT_TECHO=['ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
-const ALIAS={'c/muebles/estanterias':'c/muebles/deco-vive/estantes-y-vitrinas',colgantes:'c/decorativa/colgantes',plafones:'c/plafones',ventiladores:'c/ventilacion',sobremesa:'c/decorativa/sobremesas',pie:'c/decorativa/pies-salon',apliques:'c/decorativa/apliques',exterior:'c/exterior',tecnico:'c/tecnica',interior:'c/decorativa','estilo/nordico':'estilo/nature'};
+const ALIAS={'c/muebles/outlet':'c/muebles','c/muebles/deco-vive/relojes':'c/relojes','c/muebles/estanterias':'c/muebles/deco-vive/estantes-y-vitrinas',colgantes:'c/decorativa/colgantes',plafones:'c/plafones',ventiladores:'c/ventilacion',sobremesa:'c/decorativa/sobremesas',pie:'c/decorativa/pies-salon',apliques:'c/decorativa/apliques',exterior:'c/exterior',tecnico:'c/tecnica',interior:'c/decorativa','estilo/nordico':'estilo/nature'};
 const MARCAS={F:'Fabrilamp',A:'AJP',L:'Alemar',G:'Gabar',V:'Versa Home'};
 const WA='34633216193', POR_PAGINA=48;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1227,7 +1227,7 @@ const ENCARGO={3:{etq:'Fabricación bajo pedido',plazo:'10 días (fabricación b
 const BF_PRUEBA=/[?&]bf=1\b/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const bfActivo=c=>!!c&&(BF_PRUEBA||Date.now()>=Date.parse(c.ini)&&Date.now()<Date.parse(c.fin));
 const selloBF=d=>`<span class="bf-sello${d>=50?' bf-50':''}" aria-hidden="true"><span class="bf-cinta">${(BFC&&BFC.nombre)||'Black Friday'}</span><span class="bf-dto">−${d}%</span></span>`;
-// portes por unidad (en céntimos): los muebles al 50 % y las estanterías (campo «portes» del catálogo: 18 €, Carlos 3-dic-2026); 0 si no
+// portes por unidad (en céntimos): los muebles al 50 %, las estanterías (campo «portes» del catálogo: 18 €, Carlos 3-dic-2026) y los zapateros (12 €, Carlos 10-dic-2026); 0 si no
 const portesU=p=>p.bf>=50&&BFC?Math.round(100*((BFC.mitad.portesId||{})[p.id]??BFC.mitad.portes)):p.portes>0?Math.round(p.portes*100):0;
 // «otra»: un segundo sitio en el menú (las lámparas de Gabar viven en Muebles y salen también en Iluminación); portes y miga, por «ruta»
 const enRuta=(p,r)=>p.ruta===r||p.ruta.startsWith(r+'/')||!!p.otra&&(p.otra===r||p.otra.startsWith(r+'/'));
@@ -1492,14 +1492,21 @@ function verLista(key){
 function mezcla(L){const g={};for(const p of L){const k=p.marca==='L'?'A':p.marca;(g[k]=g[k]||[]).push(p);}
   const pos=new Map();for(const l of Object.values(g)){l.sort((a,c)=>a.orden-c.orden);l.forEach((p,i)=>pos.set(p,(i+.5)/l.length));}
   return L.sort((a,c)=>pos.get(a)-pos.get(c)||a.orden-c.orden);}
+// Al entrar en Muebles o en Muebles interior salían 61 alfombras lo primero (Carlos, 9-dic-2026: quitarlas de las primeras imágenes):
+// un poco de cada apartado, mezclados en proporción, y las alfombras al final. Dentro de cada apartado, el orden de siempre.
+function mezclaMuebles(L){const g={},pos=new Map();for(const p of mezcla(L)){const k=p.ruta.startsWith('muebles/out')?'out':p.ruta;(g[k]=g[k]||[]).push(p);}
+  for(const [k,l] of Object.entries(g))l.forEach((p,i)=>pos.set(p,(i+.5)/l.length+(k.endsWith('/alfombras')?1:0)));
+  return L.sort((a,c)=>pos.get(a)-pos.get(c)||a.orden-c.orden);}
 let sinRes=null;
 function pintarLista(){
   const b=baseLista(lst.key),n=b.nodo;
+  // en Muebles no hay filtro de estilo: solo lo llevaban las lámparas, que ya están en Iluminación (Carlos, 9-dic-2026)
+  const esMu=!!n&&n.p.split('/')[0]==='muebles';if(esMu)lst.estilo=null;
   const tope=Math.max(10,Math.ceil(Math.max(0,...b.L.map(p=>p.precio))/5)*5);
   const rng=$('#fMax');rng.max=tope;rng.value=lst.max??tope;
   $('#fMaxV').textContent='hasta '+(lst.max??tope)+' €';
   let L=b.L.filter(p=>(!lst.estilo||p.estilo===lst.estilo)&&(lst.max==null||p.precio<=lst.max));
-  const o=lst.orden;if(o==='rel'&&!b.rel)L=mezcla(L);else L.sort(o==='asc'?(a,c)=>a.precio-c.precio:o==='desc'?(a,c)=>c.precio-a.precio:o==='dto'?(a,c)=>c.dto-a.dto||a.orden-c.orden:o==='nuevo'?porAlta:b.rel||((a,c)=>a.orden-c.orden));
+  const o=lst.orden;if(o==='rel'&&!b.rel)L=n&&(n.p==='muebles'||n.p==='muebles/deco-vive')?mezclaMuebles(L):mezcla(L);else L.sort(o==='asc'?(a,c)=>a.precio-c.precio:o==='desc'?(a,c)=>c.precio-a.precio:o==='dto'?(a,c)=>c.dto-a.dto||a.orden-c.orden:o==='nuevo'?porAlta:b.rel||((a,c)=>a.orden-c.orden));
   $('#lT').textContent=b.t;$('#lD').textContent=b.d;
   $('#lMiga').innerHTML=migaHTML(b.miga);
   let grupo=TREE,actual=null;
@@ -1517,7 +1524,7 @@ function pintarLista(){
   const resto=L.length-lst.ver;
   $('#verMas').hidden=resto<=0;
   $('#verMas').textContent=`Ver más productos (${miles(resto)})`;
-  $('#fEstG').hidden=!!b.estilo||!b.L.some(p=>p.estilo);
+  $('#fEstG').hidden=!!b.estilo||esMu||!b.L.some(p=>p.estilo);
   $('#fEst').innerHTML=Object.keys(ESTILOS).map(k=>{const c=b.L.filter(p=>p.estilo===k).length;return c?`<li><button type="button" data-fest="${k}" aria-pressed="${lst.estilo===k}">${ESTILOS[k]}<small>${miles(c)}</small></button></li>`:'';}).join('');
   $('#fPreG').hidden=!b.L.length;
   $('#lOrden').closest('label').hidden=!b.L.length;
@@ -1617,7 +1624,7 @@ const ENVIO=450,GRATIS=5000; // envío a domicilio 4,50 €, gratis desde 50 €
 // 30 kg, 30 €; más de 30 kg, 50 €. Peso de la ficha de Gabar por las unidades, en gramos para que no haya decimales. Si solo van
 // alfombras, cojines, lámparas o relojes y no pasan de 30 kg, 12 €. El resto sigue con 4,50 € / gratis desde 50 € contando solo lo suyo.
 // La misma cuenta en el Worker (config.js, portesGabarCent).
-const G_PEQ=['alfombras','cojines','lamparas','relojes'].map(s=>'muebles/deco-vive/'+s);
+const G_PEQ=['alfombras','cojines','lamparas'].map(s=>'muebles/deco-vive/'+s).concat('relojes');   // relojes: el de Gabar, que ya no está en Muebles (9-dic-2026); solo se mira en lo de Gabar
 const G_HASTA=3000,G_MAS=5000,G_PEQ_C=1200,G_LIMITE=30000;
 // Los muebles al 50 % y las estanterías van aparte: portes por unidad (portesU), no entran en los de Gabar por peso. Igual en el Worker.
 const esG=p=>p.marca==='G'&&!portesU(p);
@@ -1698,10 +1705,11 @@ function pintarPedido(){
   const ce=cuentas('envio');
   $('#pedEnvT').textContent='Envío a domicilio (península): '+(ce.g?eurC(ce.env):'4,50 €, gratis desde 50 €');
   $('#pedMuebles').hidden=!ce.g;
-  {const u=ce.L.some(l=>l.p.bf>=50&&portesU(l.p)),e=ce.L.some(l=>!(l.p.bf>=50)&&portesU(l.p)),g=ce.L.some(l=>esG(l.p));
+  {const u=ce.L.some(l=>l.p.bf>=50&&portesU(l.p)),pu=ce.L.filter(l=>!(l.p.bf>=50)&&portesU(l.p)),z=pu.some(l=>l.p.ruta==='muebles/deco-vive/zapateros'),e=pu.some(l=>l.p.ruta!=='muebles/deco-vive/zapateros'),g=ce.L.some(l=>esG(l.p));
    $('#pedMuebles').textContent=(u?'Los muebles al 50 % van en un envío aparte: 18 € por mueble (12 € el reloj). ':'')
      +(e?'Las estanterías van a 18 € cada una. ':'')
-     +(g?(u||e?'El resto de':'Lo de')+' la sección Muebles va en un envío aparte, por peso: 30 € hasta 30 kg y 50 € si el pedido pesa más (12 € si solo son alfombras, cojines, lámparas o relojes).':'');}
+     +(z?'Los zapateros van a 12 € cada uno. ':'')
+     +(g?(u||e||z?'El resto de':'Lo de')+' la sección Muebles va en un envío aparte, por peso: 30 € hasta 30 kg y 50 € si el pedido pesa más (12 € si solo son alfombras, cojines, lámparas o relojes).':'');}
   const ent=entrega(),{L,sub,env,tot}=cuentas(ent),dir=$('#pedDir');
   $('#pedVacio').hidden=!!L.length;F.hidden=!L.length;
   dir.hidden=dir.disabled=ent!=='envio';
