@@ -1142,7 +1142,7 @@ const TREE=[
   N('electrodomestico','Pequeño electrodoméstico','Pequeño electrodoméstico',hojas(['Tostador','Hervidor de agua','Cafetera','Exprimidor','Batidora de vaso','Batidora de mano','Sandwichera','Grill y plancha','Freidora sin aceite / Mini horno','Báscula de cocina','Hornillos','Amasadora','Báscula de baño','Secador','Cortapelo']).concat(N('quita-pelusas','Quitapelusas','Quitapelusas eléctricos'))),
   N('relojes','Relojes'),
   N('muebles','Muebles','Muebles',[
-    N('deco-vive','Muebles interior','Muebles de interior y decoración',hojas(['Alfombras','Aparadores','Bancos','Banquetas','Cabezales','Cojines','Cómodas','Consolas','Escritorios','Espejos','Estantes y vitrinas','Mecedoras','Mesas','Mesas auxiliares','Mesas de centro','Mesitas de noche','Muebles de TV','Pufs','Sillas','Sillones','Sillones relax','Sinfonieres','Taburetes','Zapateros'])),
+    N('deco-vive','Muebles interior','Muebles de interior y decoración',hojas(['Alfombras','Aparadores','Bancos','Banquetas','Cabezales','Cojines','Cómodas','Consolas','Escritorios','Espejos','Estantes y vitrinas','Mecedoras','Mesas','Mesas auxiliares','Mesas de centro','Mesitas de noche','Muebles de TV','Pufs','Sillas','Sillones','Sillones relax','Sinfonieres','Taburetes','Tocadores','Zapateros'])),
     N('out','Muebles exterior','Muebles de exterior',hojas(['Sims','Delta','Cube','White','Tape','Corner','Star','Wick','Cires','Legno','Kurve','Atesso','Tonda','Strixe','Soffice','Croci','Piazza','Bianco','Relax','Sabbia','Dualis'],'Colección'))
   ])
 ];
@@ -1166,6 +1166,7 @@ const DESC={
   'muebles/deco-vive':'Aparadores, mesas, sillas, cómodas, espejos, alfombras y el resto de muebles de interior y decoración.',
   'muebles/out':'Colecciones de muebles para terraza y jardín.',
   'muebles/deco-vive/estantes-y-vitrinas':'Estanterías, librerías, estantes y vitrinas para el salón, el despacho o el dormitorio. Las estanterías se envían por 18 € cada una.',
+  'muebles/deco-vive/tocadores':'Tocadores con espejo para el dormitorio o el vestidor. Requieren montaje y se envían por 12 € cada uno.',
   'muebles/deco-vive/zapateros':'Zapateros para el recibidor, el pasillo o el dormitorio. Se envían por 12 € cada uno.',
   ofertas:'Modelos rebajados mientras queden unidades.',
   todo:'Todo nuestro catálogo online. Si buscas un modelo que no ves, escríbenos por WhatsApp y lo pedimos al proveedor.'
@@ -1189,7 +1190,7 @@ const USO={
   exterior:'Para fachadas, porches y jardines.',
   tecnica:'Luz técnica para cocinas, oficinas y locales.'
 };
-const TIPOS={'decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj','muebles/deco-vive/zapateros':'Zapatero'};
+const TIPOS={'decorativa/lamparas':'Lámpara de techo','decorativa/colgantes':'Lámpara colgante','decorativa/sobremesas':'Lámpara de sobremesa','decorativa/apliques':'Aplique de pared','decorativa/pies-salon':'Lámpara de pie','decorativa/focos':'Foco',plafones:'Plafón de techo',flexos:'Flexo','tecnica/downlights':'Downlight','tecnica/paneles':'Panel LED','tecnica/proyectores':'Proyector',tecnica:'Iluminación técnica','exterior/apliques':'Aplique de exterior','exterior/farolas':'Farola de exterior',exterior:'Iluminación exterior','ventilacion/aspas-tradicionales':'Ventilador de techo','ventilacion/aspas-retractiles':'Ventilador de techo','ventilacion/plafon':'Ventilador de techo','ventilacion/pie':'Ventilador de pie',ventilacion:'Ventilador',calefaccion:'Calefacción',electrodomestico:'Pequeño electrodoméstico',relojes:'Reloj','muebles/deco-vive/zapateros':'Zapatero','muebles/deco-vive/tocadores':'Tocador'};
 const TECHO=['decorativa/lamparas','decorativa/colgantes','decorativa/apliques','plafones','ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const VENT_TECHO=['ventilacion/aspas-tradicionales','ventilacion/aspas-retractiles','ventilacion/plafon'];
 const ALIAS={'c/muebles/outlet':'c/muebles','c/muebles/deco-vive/lamparas':'c/decorativa','c/muebles/deco-vive/relojes':'c/relojes','c/muebles/estanterias':'c/muebles/deco-vive/estantes-y-vitrinas',colgantes:'c/decorativa/colgantes',plafones:'c/plafones',ventiladores:'c/ventilacion',sobremesa:'c/decorativa/sobremesas',pie:'c/decorativa/pies-salon',apliques:'c/decorativa/apliques',exterior:'c/exterior',tecnico:'c/tecnica',interior:'c/decorativa','estilo/nordico':'estilo/nature'};
@@ -1227,7 +1228,7 @@ const ENCARGO={3:{etq:'Fabricación bajo pedido',plazo:'10 días (fabricación b
 const BF_PRUEBA=/[?&]bf=1\b/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const bfActivo=c=>!!c&&(BF_PRUEBA||Date.now()>=Date.parse(c.ini)&&Date.now()<Date.parse(c.fin));
 const selloBF=d=>`<span class="bf-sello${d>=50?' bf-50':''}" aria-hidden="true"><span class="bf-cinta">${(BFC&&BFC.nombre)||'Black Friday'}</span><span class="bf-dto">−${d}%</span></span>`;
-// portes por unidad (en céntimos): los muebles al 50 %, las estanterías (campo «portes» del catálogo: 18 €, Carlos 3-dic-2026) y los zapateros (12 €, Carlos 10-dic-2026); 0 si no
+// portes por unidad (en céntimos): los muebles al 50 %, las estanterías (campo «portes» del catálogo: 18 €, Carlos 3-dic-2026) y los zapateros y tocadores (12 €, Carlos 10-dic-2026); 0 si no
 const portesU=p=>p.bf>=50&&BFC?Math.round(100*((BFC.mitad.portesId||{})[p.id]??BFC.mitad.portes)):p.portes>0?Math.round(p.portes*100):0;
 // «otra»: un segundo sitio en el menú (los conjuntos de Versa, en Mesas y en Sillas o Taburetes); portes y miga, por «ruta».
 // Las lámparas de Gabar están solo en Iluminación desde el 10-dic-2026 (Carlos: «se pueden quitar de muebles, para no confundir»).
@@ -1708,10 +1709,10 @@ function pintarPedido(){
   const ce=cuentas('envio');
   $('#pedEnvT').textContent='Envío a domicilio (península): '+(ce.g?eurC(ce.env):'4,50 €, gratis desde 50 €');
   $('#pedMuebles').hidden=!ce.g;
-  {const u=ce.L.some(l=>l.p.bf>=50&&portesU(l.p)),pu=ce.L.filter(l=>!(l.p.bf>=50)&&portesU(l.p)),z=pu.some(l=>l.p.ruta==='muebles/deco-vive/zapateros'),e=pu.some(l=>l.p.ruta!=='muebles/deco-vive/zapateros'),g=ce.L.some(l=>esG(l.p));
+  {const u=ce.L.some(l=>l.p.bf>=50&&portesU(l.p)),pu=ce.L.filter(l=>!(l.p.bf>=50)&&portesU(l.p)),de12=l=>l.p.ruta==='muebles/deco-vive/zapateros'||l.p.ruta==='muebles/deco-vive/tocadores',z=pu.some(de12),e=pu.some(l=>!de12(l)),g=ce.L.some(l=>esG(l.p));
    $('#pedMuebles').textContent=(u?'Los muebles al 50 % van en un envío aparte: 18 € por mueble (12 € el reloj). ':'')
      +(e?'Las estanterías van a 18 € cada una. ':'')
-     +(z?'Los zapateros van a 12 € cada uno. ':'')
+     +(z?'Los zapateros y los tocadores van a 12 € cada uno. ':'')
      +(g?(u||e||z?'El resto de':'Lo de')+' Gabar (muebles y lámparas) va en un envío aparte, por peso: 30 € hasta 30 kg y 50 € si el pedido pesa más (12 € si solo son lámparas, alfombras, cojines o relojes).':'');}
   const ent=entrega(),{L,sub,env,tot}=cuentas(ent),dir=$('#pedDir');
   $('#pedVacio').hidden=!!L.length;F.hidden=!L.length;
