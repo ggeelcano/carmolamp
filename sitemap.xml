@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://carmolamp.com/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://carmolamp.com/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://carmolamp.com/p/f95.html</loc></url>
   <url><loc>https://carmolamp.com/p/f96.html</loc></url>
   <url><loc>https://carmolamp.com/p/f97.html</loc></url>
@@ -478,6 +478,7 @@
   <url><loc>https://carmolamp.com/p/f10001.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10004.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10005.html</loc></url>
+  <url><loc>https://carmolamp.com/p/f10007.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10008.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10009.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10010.html</loc></url>
@@ -819,9 +820,7 @@
   <url><loc>https://carmolamp.com/p/f10968.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10969.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10970.html</loc></url>
-  <url><loc>https://carmolamp.com/p/f10971.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10974.html</loc></url>
-  <url><loc>https://carmolamp.com/p/f10975.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10977.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10978.html</loc></url>
   <url><loc>https://carmolamp.com/p/f10979.html</loc></url>
@@ -861,9 +860,11 @@
   <url><loc>https://carmolamp.com/p/f11023.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11027.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11029.html</loc></url>
+  <url><loc>https://carmolamp.com/p/f11030.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11031.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11033.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11035.html</loc></url>
+  <url><loc>https://carmolamp.com/p/f11036.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11037.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11038.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11040.html</loc></url>
@@ -1096,6 +1097,7 @@
   <url><loc>https://carmolamp.com/p/f11695.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11696.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11697.html</loc></url>
+  <url><loc>https://carmolamp.com/p/f11698.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11699.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11702.html</loc></url>
   <url><loc>https://carmolamp.com/p/f11703.html</loc></url>
@@ -2337,7 +2339,6 @@
   <url><loc>https://carmolamp.com/p/f16504.html</loc></url>
   <url><loc>https://carmolamp.com/p/f16507.html</loc></url>
   <url><loc>https://carmolamp.com/p/f16510.html</loc></url>
-  <url><loc>https://carmolamp.com/p/f16514.html</loc></url>
   <url><loc>https://carmolamp.com/p/f16515.html</loc></url>
   <url><loc>https://carmolamp.com/p/f16517.html</loc></url>
   <url><loc>https://carmolamp.com/p/f16518.html</loc></url>
@@ -3366,7 +3367,6 @@
   <url><loc>https://carmolamp.com/p/f19185.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19186.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19187.html</loc></url>
-  <url><loc>https://carmolamp.com/p/f19194.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19196.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19197.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19199.html</loc></url>
@@ -3388,6 +3388,7 @@
   <url><loc>https://carmolamp.com/p/f19238.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19239.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19257.html</loc></url>
+  <url><loc>https://carmolamp.com/p/f19260.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19266.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19267.html</loc></url>
   <url><loc>https://carmolamp.com/p/f19268.html</loc></url>
@@ -4119,7 +4120,6 @@
   <url><loc>https://carmolamp.com/p/f20848.html</loc></url>
   <url><loc>https://carmolamp.com/p/f20849.html</loc></url>
   <url><loc>https://carmolamp.com/p/f20851.html</loc></url>
-  <url><loc>https://carmolamp.com/p/f20853.html</loc></url>
   <url><loc>https://carmolamp.com/p/f20854.html</loc></url>
   <url><loc>https://carmolamp.com/p/f20856.html</loc></url>
   <url><loc>https://carmolamp.com/p/f20857.html</loc></url>
@@ -4204,7 +4204,6 @@
   <url><loc>https://carmolamp.com/p/a10177.html</loc></url>
   <url><loc>https://carmolamp.com/p/a10291.html</loc></url>
   <url><loc>https://carmolamp.com/p/a10293.html</loc></url>
-  <url><loc>https://carmolamp.com/p/a10294.html</loc></url>
   <url><loc>https://carmolamp.com/p/a10295.html</loc></url>
   <url><loc>https://carmolamp.com/p/a10437.html</loc></url>
   <url><loc>https://carmolamp.com/p/a10438.html</loc></url>
@@ -4394,6 +4393,7 @@
   <url><loc>https://carmolamp.com/p/a11587.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11595.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11746.html</loc></url>
+  <url><loc>https://carmolamp.com/p/a11780.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11781.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11783.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11787.html</loc></url>
@@ -4521,6 +4521,7 @@
   <url><loc>https://carmolamp.com/p/a11682.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11704.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11833.html</loc></url>
+  <url><loc>https://carmolamp.com/p/a11830.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11835.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11823.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11819.html</loc></url>
@@ -4607,6 +4608,7 @@
   <url><loc>https://carmolamp.com/p/a12225.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12226.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11913.html</loc></url>
+  <url><loc>https://carmolamp.com/p/a12029.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12216.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12217.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12218.html</loc></url>
@@ -4621,6 +4623,7 @@
   <url><loc>https://carmolamp.com/p/a12070.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12071.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11878.html</loc></url>
+  <url><loc>https://carmolamp.com/p/a11879.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11942.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12227.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12228.html</loc></url>
@@ -4695,6 +4698,7 @@
   <url><loc>https://carmolamp.com/p/a12078.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12212.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11925.html</loc></url>
+  <url><loc>https://carmolamp.com/p/a11926.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11927.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11928.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11995.html</loc></url>
@@ -4724,7 +4728,6 @@
   <url><loc>https://carmolamp.com/p/a11875.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11876.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11842.html</loc></url>
-  <url><loc>https://carmolamp.com/p/a11844.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11845.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11846.html</loc></url>
   <url><loc>https://carmolamp.com/p/a11975.html</loc></url>
@@ -4935,7 +4938,6 @@
   <url><loc>https://carmolamp.com/p/a16054.html</loc></url>
   <url><loc>https://carmolamp.com/p/a16055.html</loc></url>
   <url><loc>https://carmolamp.com/p/a16056.html</loc></url>
-  <url><loc>https://carmolamp.com/p/a11573.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12268.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12269.html</loc></url>
   <url><loc>https://carmolamp.com/p/a12270.html</loc></url>
@@ -5217,7 +5219,6 @@
   <url><loc>https://carmolamp.com/p/g1817.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1814.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1812.html</loc></url>
-  <url><loc>https://carmolamp.com/p/g1810.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1720.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1719.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1718.html</loc></url>
@@ -5489,7 +5490,6 @@
   <url><loc>https://carmolamp.com/p/g1635.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1633.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1624.html</loc></url>
-  <url><loc>https://carmolamp.com/p/g1565.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1539.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1374.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1372.html</loc></url>
@@ -5632,9 +5632,9 @@
   <url><loc>https://carmolamp.com/p/g1636.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1558.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1557.html</loc></url>
-  <url><loc>https://carmolamp.com/p/g2699.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2697.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2584.html</loc></url>
+  <url><loc>https://carmolamp.com/p/g2565.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2374.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2370.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2353.html</loc></url>
@@ -5893,7 +5893,6 @@
   <url><loc>https://carmolamp.com/p/g2383.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2382.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2381.html</loc></url>
-  <url><loc>https://carmolamp.com/p/g2378.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2295.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2294.html</loc></url>
   <url><loc>https://carmolamp.com/p/g2293.html</loc></url>
@@ -6024,6 +6023,7 @@
   <url><loc>https://carmolamp.com/p/g129.html</loc></url>
   <url><loc>https://carmolamp.com/p/g128.html</loc></url>
   <url><loc>https://carmolamp.com/p/g127.html</loc></url>
+  <url><loc>https://carmolamp.com/p/g117.html</loc></url>
   <url><loc>https://carmolamp.com/p/g114.html</loc></url>
   <url><loc>https://carmolamp.com/p/g113.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1978.html</loc></url>
@@ -6039,7 +6039,6 @@
   <url><loc>https://carmolamp.com/p/g1981.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1216.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1215.html</loc></url>
-  <url><loc>https://carmolamp.com/p/g1214.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1213.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1211.html</loc></url>
   <url><loc>https://carmolamp.com/p/g1205.html</loc></url>
@@ -6089,7 +6088,6 @@
   <url><loc>https://carmolamp.com/p/g2520.html</loc></url>
   <url><loc>https://carmolamp.com/p/v20880189.html</loc></url>
   <url><loc>https://carmolamp.com/p/v20880188.html</loc></url>
-  <url><loc>https://carmolamp.com/p/v20880187.html</loc></url>
   <url><loc>https://carmolamp.com/p/v20880183.html</loc></url>
   <url><loc>https://carmolamp.com/p/v20880136.html</loc></url>
   <url><loc>https://carmolamp.com/p/v20880135.html</loc></url>
@@ -6109,7 +6107,6 @@
   <url><loc>https://carmolamp.com/p/v21810137.html</loc></url>
   <url><loc>https://carmolamp.com/p/v21810136.html</loc></url>
   <url><loc>https://carmolamp.com/p/v21810135.html</loc></url>
-  <url><loc>https://carmolamp.com/p/v21301054.html</loc></url>
   <url><loc>https://carmolamp.com/p/v21300100.html</loc></url>
   <url><loc>https://carmolamp.com/p/v21300099.html</loc></url>
   <url><loc>https://carmolamp.com/p/v21300098.html</loc></url>
