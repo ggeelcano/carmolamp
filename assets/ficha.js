@@ -37,7 +37,9 @@
       [].forEach.call(document.querySelectorAll('.vent li'),function(li){if(/^Envío a domicilio/.test(li.textContent))li.textContent='Envío a domicilio (península): '+f(pu)+' por unidad, precio especial de esta oferta';});}
   }).catch(function(){});
   // contador: esta página es la entrada (con de dónde llega); lo mismo que hace la tienda en su primera vista
-  cuenta({t:'vista',p:'p/'+id,e:1,r:document.referrer});
+  // si viene de otra página de la tienda (categoría o «Parecidos», 21-dic-2026) es una vista más, no una entrada
+  var dentro=/^https:\/\/(www\.)?carmolamp\.com(\/|$)/.test(document.referrer);
+  cuenta(dentro?{t:'vista',p:'p/'+id}:{t:'vista',p:'p/'+id,e:1,r:document.referrer});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u=a.getAttribute('href')||'';
     if(/wa\.me|api\.whatsapp/.test(u))cuenta({t:'wa',p:'p/'+id});else if(u.indexOf('tel:')===0)cuenta({t:'tel',p:'p/'+id});
