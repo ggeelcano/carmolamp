@@ -565,6 +565,15 @@ body.en-ficha .wa-flot{bottom:88px}
 .ped-vacio{margin-top:22px}
 .ped{display:grid;gap:34px;margin-top:22px}
 .ped-datos,.ped-pago{min-width:0}
+/* total con envío a la vista desde el principio (21-dic-2026); en pantallas anchas ya está el resumen al lado */
+.ped-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;border:1px solid #000;padding:12px 14px 10px;margin-bottom:-10px}
+.ped-top b{font-size:17px;line-height:1.2}
+.ped-top strong{grid-row:1/3;grid-column:2;font:600 27px/1 var(--f);padding-top:4px;white-space:nowrap}
+.ped-top small{font-size:14.5px;line-height:1.35;color:var(--mut)}
+.ped-top .lnk-b{padding:0;margin-left:4px;font-size:14.5px;color:#000}
+@media(min-width:900px){.ped-top{display:none}}
+/* el aviso de cookies no tapa «Comprar»: va justo encima de la barra */
+body.en-ficha .ggc-root:has(.ggc-banner){bottom:68px}
 .ped fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}
 .ped legend,.res-h h2{font:600 22px/1.15 var(--f);padding:0}
 .campo{display:flex;flex-direction:column;gap:6px;margin-top:16px;min-width:0}
@@ -932,6 +941,7 @@ body.en-ficha .wa-flot{bottom:88px}
         </div>
         <ul class="p-notas">
           <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Pago seguro con tarjeta o Bizum</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span id="pEnv"></span></li>
           <li><svg class="i" aria-hidden="true"><use href="#i-store"/></svg>Recogida gratis en Navalmoral</li>
         </ul>
         <div class="p-meta" id="pMeta"></div>
@@ -959,6 +969,7 @@ body.en-ficha .wa-flot{bottom:88px}
     <h1 class="ped-h" id="pedT" tabindex="-1">Tramitar pedido</h1>
     <div class="vacio ped-vacio" id="pedVacio" hidden><b>Tu carrito está vacío.</b><br>Echa un vistazo al catálogo y añade lo que te guste.<br><a class="btn-k" href="#/todo">Ver el catálogo</a></div>
     <form class="ped" id="pedF" novalidate>
+      <div class="ped-top" id="pedTop"><b id="pedTopT"></b><strong id="pedTopE"></strong><small><span id="pedTopD"></span> <button type="button" class="lnk-b" data-cesta aria-haspopup="dialog">Cambiar</button></small></div>
       <div class="ped-datos">
         <fieldset>
           <legend>Tus datos</legend>
@@ -1561,7 +1572,9 @@ function verFicha(p){
   const base=[['Tipo de producto',tipoDe(p)],['Categoría',c.map(x=>x.t).join(' › ')],['Marca',MARCAS[p.marca]||'']].concat(p.estilo?[['Estilo',ESTILOS[p.estilo]]]:[]);
   const pie=(ENCARGO[p.stock]?[['Plazo de entrega',ENCARGO[p.stock].plazo]]:[]).concat([['Recogida','Gratis en la tienda de Navalmoral']]).concat(instalable(p)?[['Instalación','A domicilio, pregúntanos el precio']]:[])
     .concat(portesU(p)?[['Envío a domicilio',eurC(portesU(p))+' por unidad (península)'+(p.bf>=50?', precio especial de esta oferta':'')]]
-      :esG(p)?[['Envío a domicilio',txtPortesG(p)]]:[]);
+      :[['Envío a domicilio',esG(p)?txtPortesG(p):cent(p.precio)>=GRATIS?'Gratis a la península':eurC(ENVIO)+' a la península, gratis en pedidos desde '+eurC(GRATIS)]]);
+  $('#pEnv').textContent=portesU(p)?`Envío a la península: ${eurC(portesU(p))} por unidad`:esG(p)?`Envío a la península: ${eurC(portesGab([{p,n:1}]))}`
+    :cent(p.precio)>=GRATIS?'Envío gratis a la península':`Envío a la península: ${eurC(ENVIO)}, gratis desde ${eurC(GRATIS)}`;
   const spec=extra=>base.concat(extra).concat(pie).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('#pSpec').innerHTML=spec([]);
   $('#pDesc').textContent=[buscaMapa(p,USO),'Si tienes dudas con la medida o el tono de luz, mándanos una foto de la habitación por WhatsApp y te aconsejamos.'].filter(Boolean).join(' ');
@@ -1657,7 +1670,7 @@ function pintarCesta(){
   $('#cestaF').hidden=!L.length;
   $('#cestaTot').textContent=eurC(sub);
   const av=$('#cestaEnv');av.classList.toggle('gratis',gratis);
-  av.innerHTML=!g?(gratis?`${ico('i-check')}Tienes el envío gratis`:`Te faltan <b>${eurC(GRATIS-sub)}</b> para el envío gratis`)
+  av.innerHTML=!g?(gratis?`${ico('i-check')}Tienes el envío gratis`:`<span>Envío: <b>${eurC(ENVIO)}</b>. Te faltan <b>${eurC(GRATIS-sub)}</b> para que sea gratis</span>`)
     :`${L.some(l=>(esG(l.p)||portesU(l.p))&&l.p.ruta.startsWith('muebles'))?'Envío de los muebles':'Envío de Gabar'}: <b>${eurC(g)}</b>`+(subR?(subR>=GRATIS?'; el resto, gratis':`; el resto, ${eurC(ENVIO)} (gratis desde ${eurC(GRATIS)})`):'');
   $('#cestaWa').href=waUrl(textoCesta('Hola, tengo una duda con este pedido de la web:'));
   if(vista==='pedido')pintarPedido();
@@ -1706,6 +1719,35 @@ const entrega=()=>(F.querySelector('[name=entrega]:checked')||{}).value||'envio'
 const metodo=()=>(F.querySelector('[name=metodo]:checked')||{}).value==='bizum'?'bizum':'tarjeta';
 const txtPagar=t=>'Pagar con '+(metodo()==='bizum'?'Bizum':'tarjeta')+' · '+eurC(t);
 let enviando=false,previo=null;
+// plazo según lo que lleva el pedido: lo de «Fabricación bajo pedido» (ENCARGO) no sale en 2 a 5 días
+function txtPlazo(L,ent){
+  const diez=L.some(l=>l.p.stock===3),mas=L.some(l=>l.p.stock===4),normal=L.some(l=>!ENCARGO[l.p.stock]);
+  const t=[];
+  if(ent==='tienda')t.push('Recogida en tienda: te avisamos cuando tu pedido esté listo.');
+  else if(normal)t.push('Plazo orientativo: envío en 2 a 5 días laborables.');
+  if(diez)t.push(normal||mas||ent==='tienda'?'Lo que se fabrica bajo pedido tarda 10 días.':'Plazo de entrega: 10 días, porque se fabrica bajo pedido.');
+  if(mas)t.push((diez?'Parte de tu pedido':normal?'Lo que se fabrica bajo pedido':'Se fabrica bajo pedido y')+' tarda más: te llamamos para confirmarte la fecha y, si no te encaja, te devolvemos el dinero.');
+  return t.join(' ');
+}
+// contador del formulario: solo el nombre de la casilla (rellena, con error o sin rellenar), nunca lo que se escribe; una vez por página
+const yaForm=new Set();
+function cuentaForm(c){if(yaForm.has(c))return;yaForm.add(c);cuenta({t:'form',p:c});}
+// lo escrito se guarda en esta pestaña (sessionStorage) por si se recarga la página; se borra al pagar o al cerrar la pestaña
+const DATOS='carmolamp-datos',CAMPOS=['nombre','email','telefono','direccion','cp','poblacion','provincia','fnombre','nif','fdireccion','notas'];
+function guardarDatos(){
+  const d={entrega:entrega(),metodo:metodo(),factura:$('#fFactura').checked,provAuto:!!$('#fProv').value&&$('#fProv').value===$('#fProv').dataset.auto};
+  for(const k of CAMPOS)d[k]=F.elements[k].value;
+  try{sessionStorage.setItem(DATOS,JSON.stringify(d));}catch(e){}
+}
+(()=>{
+  let d=null;try{d=JSON.parse(sessionStorage.getItem(DATOS)||'null');}catch(e){}
+  if(!d||typeof d!=='object')return;
+  for(const k of CAMPOS)if(typeof d[k]==='string'&&d[k])F.elements[k].value=d[k];
+  if(d.provAuto)$('#fProv').dataset.auto=$('#fProv').value;
+  for(const k of ['entrega','metodo'])for(const r of F.querySelectorAll(`[name=${k}]`))if(r.value===d[k])r.checked=true;
+  $('#fFactura').checked=d.factura===true;
+})();
+function olvidarDatos(){F.reset();delete $('#fProv').dataset.auto;try{sessionStorage.removeItem(DATOS);}catch(e){}}
 function pintarPedido(){
   // con muebles el envío deja de ser «4,50 €, gratis desde 50 €»: se pone lo que cuesta este pedido
   const ce=cuentas('envio');
@@ -1723,7 +1765,11 @@ function pintarPedido(){
   {const s=$('#fFactura').checked,f=$('#pedFac');f.hidden=f.disabled=!s;$('#fFactura').setAttribute('aria-expanded',s);}
   $('#pedL').innerHTML=L.map(({p,n})=>`<li><span>${esc(p.nombre)}<small>${n} × ${eur(p.precio)}${ENCARGO[p.stock]?' · '+ENCARGO[p.stock].cesta:''}</small></span><b>${eurC(cent(p.precio)*n)}</b></li>`).join('');
   $('#pedTot').innerHTML=totHTML(sub,env,tot,ent);
-  $('#pedPlazo').textContent=ent==='envio'?'Plazo orientativo: envío en 2 a 5 días laborables.':'Recogida en tienda: te avisamos cuando tu pedido esté listo.';
+  $('#pedPlazo').textContent=txtPlazo(L,ent);
+  {const u=L.reduce((s,l)=>s+l.n,0);
+   $('#pedTopT').textContent=ent==='envio'?'Total con envío':'Total';$('#pedTopE').textContent=eurC(tot);
+   $('#pedTopD').textContent=u+(u===1?' producto, ':' productos, ')+(ent==='envio'?(env?'envío '+eurC(env):'envío gratis'):'recogida gratis')+'.';}
+  if(L.length&&vista==='pedido')cuentaForm('ver');
   if(!enviando)$('#pedPagarT').textContent=txtPagar(tot);
 }
 const MSG={
@@ -1789,8 +1835,9 @@ function errorServidor(j,status){
   if(campo){marcar(i,m);i.focus();}
   aviso(m,!campo);
 }
+F.addEventListener('input',guardarDatos);F.addEventListener('change',guardarDatos);
 F.addEventListener('change',e=>{const i=e.target;if(i.name==='entrega'||i.name==='metodo'||i.id==='fFactura')pintarPedido();else if(i.id==='fAcepto'&&i.hasAttribute('aria-invalid'))marcar(i,mensaje(i));});
-F.addEventListener('focusout',e=>{const i=e.target;if(i.matches('.campo input')&&(i.value.trim()||i.hasAttribute('aria-invalid')))marcar(i,mensaje(i));});
+F.addEventListener('focusout',e=>{const i=e.target;if(i.matches('.campo input')&&(i.value.trim()||i.hasAttribute('aria-invalid'))){const m=mensaje(i);marcar(i,m);if(i.value.trim())cuentaForm((m?'error/':'ok/')+i.name);}});
 F.addEventListener('input',e=>{
   const i=e.target;
   if(i.name!=='cp'){if(i.hasAttribute('aria-invalid'))marcar(i,mensaje(i));return;}
@@ -1805,7 +1852,7 @@ F.addEventListener('submit',async e=>{
   if(enviando)return;
   aviso('');
   const malos=validar();
-  if(malos.length){aviso(malos.length>1?`Revisa los ${malos.length} campos marcados.`:'Revisa el campo marcado.');malos[0].focus();return;}
+  if(malos.length){cuentaForm('pagar-con-errores');for(const i of malos)cuentaForm('falta/'+i.name);aviso(malos.length>1?`Revisa los ${malos.length} campos marcados.`:'Revisa el campo marcado.');malos[0].focus();return;}
   const ent=entrega(),{L,tot}=cuentas(ent),v=k=>F.elements[k].value.trim(),casa=ent==='envio';
   if(!L.length)return pintarPedido();
   const cuerpo={items:L.map(({p,n})=>({id:p.id,cantidad:n})),cliente:{nombre:v('nombre'),email:v('email'),telefono:v('telefono'),direccion:casa?v('direccion'):'',cp:casa?v('cp'):'',poblacion:casa?v('poblacion'):'',provincia:casa?v('provincia'):''},entrega:ent,metodo:metodo(),notas:v('notas'),factura:$('#fFactura').checked?{nombre:v('fnombre'),nif:v('nif'),direccion:v('fdireccion')}:null,acepto:true,web:F.elements.web.value};
@@ -1815,7 +1862,7 @@ F.addEventListener('submit',async e=>{
   if(previo&&previo.huella===huella&&irAlBanco(previo.redsys))return;
   const r=await api('/api/pedido',cuerpo),j=r.j;
   if(r.ok&&j.numero&&j.token){
-    try{localStorage.setItem('carmolamp-ultimo-pedido',JSON.stringify({numero:String(j.numero),token:String(j.token)}));}catch(x){}
+    try{localStorage.setItem('carmolamp-ultimo-pedido',JSON.stringify({numero:String(j.numero),token:String(j.token),plazo:txtPlazo(L,ent)}));}catch(x){}
     // nunca se cobra un total distinto del que se ve: si el Worker tiene otros precios, se enseñan antes de pagar
     if(cent(+j.total)!==tot){
       for(const l of Array.isArray(j.lineas)?j.lineas:[]){const p=byId(l.id);if(p&&+l.precio>0)ajustarPrecio(p,+l.precio);}
@@ -1826,7 +1873,7 @@ F.addEventListener('submit',async e=>{
     if(irAlBanco(j.redsys))return;
     ocupado(false);return aviso('No hemos podido conectar con el banco. Vuelve a intentarlo en un momento.',true);
   }
-  ocupado(false);
+  ocupado(false);cuentaForm('servidor/'+(r.status?String(j.campo||j.error||r.status).split('.').pop():'sin-conexion'));
   if(!r.status)return aviso('No hemos podido conectar con el servidor de pagos. Comprueba tu conexión y vuelve a intentarlo.',true);
   errorServidor(j,r.status);
 });
@@ -1868,7 +1915,7 @@ async function verResultado(q,foco){
 function vaciarPagado(n){
   let u={};try{u=JSON.parse(localStorage.getItem('carmolamp-ultimo-pedido')||'{}')||{};}catch(e){}
   if(String(u.numero)!==n||u.vaciado)return;
-  cesta={};guardar();pintarCesta();
+  cesta={};guardar();olvidarDatos();pintarCesta();
   u.vaciado=true;try{localStorage.setItem('carmolamp-ultimo-pedido',JSON.stringify(u));}catch(e){}
 }
 function resumenRes(j){
@@ -1881,6 +1928,7 @@ function pintarRes(tipo,{n,j},foco){
   const ic=(c,i)=>`<div class="res-ic ${c}" aria-hidden="true">${ico(i)}</div>`;
   const num=n?`<p>Número de pedido: <b>${esc(n)}</b></p>`:'';
   const res=j&&Array.isArray(j.lineas)&&j.lineas.length?resumenRes(j):'';
+  let plazo='';try{const u=JSON.parse(localStorage.getItem('carmolamp-ultimo-pedido')||'{}')||{};if(String(u.numero)===String(n)&&typeof u.plazo==='string')plazo=u.plazo;}catch(e){}
   const dudas=wa(`Hola, tengo una duda con el pedido ${n} de la web.`,'WhatsApp');
   // seguimiento (enlace de los correos al cliente, 2-dic-2026): en qué paso está el pedido, con la fecha y la nota de la tienda
   const seg=()=>{
@@ -1897,7 +1945,7 @@ function pintarRes(tipo,{n,j},foco){
   };
   const R=tipo==='seguimiento'?seg():{
     cargando:['','Comprobando el pago...','<p>Un momento, estamos esperando la confirmación del banco.</p>'],
-    pagado:[ic('si','i-check'),'Pedido recibido',num+`<p>Te hemos enviado un correo${j&&j.email?` a <b>${esc(j.email)}</b>`:''} con el pedido y un enlace para ver cómo va.</p><p>${j&&j.entrega==='tienda'?'Te avisamos cuando esté listo para recoger en la tienda.':'Te lo enviamos en 2 a 5 días laborables.'}</p>`+res+`<div class="btns"><a class="btn-k" href="#/">Seguir comprando</a>${dudas}</div>`],
+    pagado:[ic('si','i-check'),'Pedido recibido',num+`<p>Te hemos enviado un correo${j&&j.email?` a <b>${esc(j.email)}</b>`:''} con el pedido y un enlace para ver cómo va.</p><p>${plazo?esc(plazo):j&&j.entrega==='tienda'?'Te avisamos cuando esté listo para recoger en la tienda.':'Te lo enviamos en 2 a 5 días laborables.'}</p>`+res+`<div class="btns"><a class="btn-k" href="#/">Seguir comprando</a>${dudas}</div>`],
     fallido:[ic('no','i-x'),'El pago no se ha completado','<p>No se ha hecho ningún cargo. Puedes intentarlo de nuevo con tarjeta o con Bizum.</p>'+num+res+`<p class="ped-msg" id="resMsg" role="alert"></p><div class="btns"><button type="button" class="btn-k" data-res="pagar" data-metodo="tarjeta">Pagar con tarjeta</button><button type="button" class="btn-k" data-res="pagar" data-metodo="bizum">Pagar con Bizum</button>${wa(`Hola, no he podido pagar el pedido ${n} en la web.`,'Ayuda por WhatsApp')}</div>`],
     espera:[ic('','i-clock'),'Estamos esperando la confirmación del banco',num+'<p>Si has completado el pago, te llegará un correo en cuanto el banco nos lo confirme. Mientras tanto, no vuelvas a pagar.</p>'+res+`<div class="btns"><button type="button" class="btn-k" data-res="otra">Comprobar otra vez</button>${dudas}</div>`],
     error:['','No hemos podido comprobar tu pedido',num+'<p>Revisa tu conexión a internet y vuelve a probar.</p>'+`<div class="btns"><button type="button" class="btn-k" data-res="otra">Comprobar otra vez</button>${dudas}</div>`],

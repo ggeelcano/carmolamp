@@ -165,10 +165,10 @@
     var linkPriv = h('a', { href: base + 'politica-privacidad.html' }, ['política de privacidad']);
 
     var text = h('div', null, [
-      h('h2', null, ['Utilizamos cookies']),
+      h('h2', { id: 'ggc-banner-title' }, ['Utilizamos cookies']),
       (function () {
         var p = h('p', null, [
-          'Usamos cookies técnicas propias (necesarias para el funcionamiento) y servicios de Google (mapa y tipografías) que pueden usar cookies de terceros. Consulta nuestra ',
+          'Usamos cookies técnicas propias y servicios de Google (mapa y tipografías) que pueden usar cookies de terceros. Más en la ',
           linkCookies,
           ' y la ',
           linkPriv,
@@ -181,14 +181,16 @@
     var btnAccept = h('button', {
       class: 'ggc-btn',
       type: 'button',
+      'aria-label': 'Aceptar todas las cookies',
       onclick: function () { API.acceptAll(); hideAll(); }
-    }, ['Aceptar todas']);
+    }, ['Aceptar']);
 
     var btnReject = h('button', {
       class: 'ggc-btn',
       type: 'button',
+      'aria-label': 'Rechazar todas las cookies',
       onclick: function () { API.rejectAll(); hideAll(); }
-    }, ['Rechazar todas']);
+    }, ['Rechazar']);
 
     var btnConfig = h('button', {
       class: 'ggc-btn',

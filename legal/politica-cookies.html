@@ -37,10 +37,10 @@
       <section aria-labelledby="c-tipos">
         <h2 id="c-tipos">2. Qué usamos en esta web</h2>
         <p>Esta web no usa cookies de análisis ni de publicidad.</p>
-        <p>Para saber cuántas visitas recibe la tienda usamos un contador propio que no instala cookies ni guarda nada en tu navegador. Al abrir cada página se envía un aviso anónimo con la sección o el producto que miras, la web de la que vienes (por ejemplo, Google o Instagram), si es un móvil o un ordenador y, si usas el buscador, lo que buscas. No se guarda tu dirección IP ni ningún dato que te identifique: solo se suman totales por día.</p>
+        <p>Para saber cuántas visitas recibe la tienda usamos un contador propio que no instala cookies ni guarda nada en tu navegador. Al abrir cada página se envía un aviso anónimo con la sección o el producto que miras, la web de la que vienes (por ejemplo, Google o Instagram), si es un móvil o un ordenador, el país o la zona y la compañía de internet desde la que te conectas, si usas el buscador, lo que buscas y, si empiezas un pedido, qué casillas del formulario se han rellenado o dan error (nunca lo que escribes en ellas). No se guarda tu dirección IP ni ningún dato que te identifique: solo se suman totales por día.</p>
 
         <h3>Almacenamiento técnico propio (necesario)</h3>
-        <p>La web guarda en el almacenamiento local de tu navegador (<em>localStorage</em>) lo imprescindible para funcionar: tu elección sobre las cookies, los productos de tu cesta y el número de tu último pedido. Es almacenamiento técnico necesario para darte el servicio que pides, así que no necesita tu consentimiento (artículo 22.2 de la LSSI) y no se puede desactivar. Esta información se queda en tu navegador; los datos de un pedido solo nos llegan cuando lo confirmas.</p>
+        <p>La web guarda en el almacenamiento local de tu navegador (<em>localStorage</em>) lo imprescindible para funcionar: tu elección sobre las cookies, los productos de tu cesta y el número de tu último pedido. Si empiezas un pedido, los datos que escribes en el formulario se guardan solo en esa pestaña (<em>sessionStorage</em>) para que no los pierdas si se recarga la página. Es almacenamiento técnico necesario para darte el servicio que pides, así que no necesita tu consentimiento (artículo 22.2 de la LSSI) y no se puede desactivar. Esta información se queda en tu navegador; los datos de un pedido solo nos llegan cuando lo confirmas.</p>
 
         <div class="legal-table-wrap" role="region" aria-label="Tabla de almacenamiento técnico propio" tabindex="0">
           <table class="legal-table">
@@ -70,6 +70,12 @@
                 <td data-label="Nombre">carmolamp-ultimo-pedido</td>
                 <td data-label="Finalidad">Guardar el número de tu último pedido y una clave para consultar su estado al volver de la página de pago.</td>
                 <td data-label="Duración">Hasta que haces otro pedido o borras los datos del navegador</td>
+                <td data-label="Titular">Carmolamp (propia)</td>
+              </tr>
+              <tr>
+                <td data-label="Nombre">carmolamp-datos</td>
+                <td data-label="Finalidad">Conservar lo que escribes en el formulario de pedido si se recarga la página.</td>
+                <td data-label="Duración">Hasta que pagas el pedido o cierras la pestaña</td>
                 <td data-label="Titular">Carmolamp (propia)</td>
               </tr>
             </tbody>
